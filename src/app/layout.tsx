@@ -22,7 +22,7 @@ export const metadata: Metadata = createSEOMetadata({
     default: "Noah's Utilities",
   },
   description:
-    'Storage and measurement converters, a secret generator, and a dinner calculator.',
+    'Storage and measurement converters, a secret generator, a dinner calculator, and a fullscreen color viewer.',
   url: new URL(process.env.BASE_URL || 'https://noahsk23.github.io/utilities/'),
 });
 
