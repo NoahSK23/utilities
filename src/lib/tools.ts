@@ -6,5 +6,6 @@ export const tools = [
     icon: 'ruler',
   },
   { name: 'Create secret', href: '/create-secret', icon: 'key' },
+  { name: 'Fullscreen color', href: '/fullscreen-color', icon: 'fullscreen' },
   { name: 'Dinner calculator', href: '/dinner-calculator', icon: 'dinner' },
 ] as const;

@@ -2,6 +2,7 @@ import type { SVGProps } from 'react';
 
 export type IconName =
   | 'grid'
+  | 'fullscreen'
   | 'storage'
   | 'ruler'
   | 'key'
@@ -22,6 +23,7 @@ export default function ToolIcon({
   ...props
 }: SVGProps<SVGSVGElement> & { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
+    fullscreen: <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />,
     grid: (
       <>
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
