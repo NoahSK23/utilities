@@ -5,6 +5,18 @@ import Button from './button';
 import Section from './section';
 import ToolIcon from './tool-icon';
 
+const presets = {
+  White: '#ffffff',
+  Black: '#000000',
+  Gray: '#808080',
+  Red: '#ff0000',
+  Green: '#00ff00',
+  Blue: '#0000ff',
+  Cyan: '#00ffff',
+  Magenta: '#ff00ff',
+  Yellow: '#ffff00',
+};
+
 export default function FullscreenColor() {
   const [color, setColor] = useState('#315bcc');
   const viewer = useRef<HTMLDialogElement>(null);
@@ -56,6 +68,23 @@ export default function FullscreenColor() {
           />
         </span>
       </label>
+      <fieldset>
+        <legend className="mb-3 font-semibold">Preset colors</legend>
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-9">
+          {Object.entries(presets).map(([name, value]) => (
+            <button
+              key={name}
+              type="button"
+              title={name}
+              aria-label={name}
+              aria-pressed={color === value}
+              className="h-11 rounded-md border border-(--line) hover:border-(--ink) aria-pressed:ring-2 aria-pressed:ring-(--accent) aria-pressed:ring-offset-2 aria-pressed:ring-offset-(--surface)"
+              style={{ backgroundColor: value }}
+              onClick={() => setColor(value)}
+            />
+          ))}
+        </div>
+      </fieldset>
       <div className="flex flex-wrap items-center gap-4">
         <Button onClick={showColor}>
           <ToolIcon name="fullscreen" />
