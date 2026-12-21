@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Button from './button';
 import Section from './section';
 import ToolIcon from './tool-icon';
 
@@ -50,24 +49,35 @@ export default function FullscreenColor() {
 
   return (
     <Section className="form-stack">
-      <label className="grid cursor-pointer gap-3">
-        <span className="flex items-center justify-between">
-          <span className="font-semibold">Choose color</span>
-          <span className="font-mono text-sm uppercase">{color}</span>
-        </span>
-        <span
-          className="relative h-[clamp(10rem,35vh,20rem)] rounded-lg border border-(--line) has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-(--accent)"
-          style={{ backgroundColor: color }}
+      <div className="relative">
+        <label className="grid cursor-pointer gap-3">
+          <span className="flex items-center justify-between">
+            <span className="font-semibold">Choose color</span>
+            <span className="font-mono text-sm uppercase">{color}</span>
+          </span>
+          <span
+            className="relative h-[clamp(10rem,35vh,20rem)] rounded-lg border border-(--line) has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-(--accent)"
+            style={{ backgroundColor: color }}
+          >
+            <input
+              type="color"
+              aria-label="Choose color"
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+              value={color}
+              onChange={(event) => setColor(event.target.value)}
+            />
+          </span>
+        </label>
+        <button
+          type="button"
+          aria-label="Fullscreen"
+          title="Fullscreen"
+          className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-lg border border-white/30 bg-black/60 text-white hover:bg-black/80 focus-visible:outline-white"
+          onClick={showColor}
         >
-          <input
-            type="color"
-            aria-label="Choose color"
-            className="absolute inset-0 size-full cursor-pointer opacity-0"
-            value={color}
-            onChange={(event) => setColor(event.target.value)}
-          />
-        </span>
-      </label>
+          <ToolIcon name="fullscreen" />
+        </button>
+      </div>
       <fieldset>
         <legend className="mb-3 font-semibold">Preset colors</legend>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-9">
@@ -85,15 +95,9 @@ export default function FullscreenColor() {
           ))}
         </div>
       </fieldset>
-      <div className="flex flex-wrap items-center gap-4">
-        <Button onClick={showColor}>
-          <ToolIcon name="fullscreen" />
-          Fullscreen
-        </Button>
-        <p className="text-sm text-(--muted)">
-          Tap the screen or press Esc to exit.
-        </p>
-      </div>
+      <p className="text-sm text-(--muted)">
+        Tap the screen or press Esc to exit fullscreen.
+      </p>
       <dialog
         ref={viewer}
         aria-label="Fullscreen color"
