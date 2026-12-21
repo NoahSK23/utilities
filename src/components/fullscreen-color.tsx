@@ -17,7 +17,7 @@ const presets = {
 };
 
 export default function FullscreenColor() {
-  const [color, setColor] = useState('#315bcc');
+  const [color, setColor] = useState(presets.White);
   const viewer = useRef<HTMLDialogElement>(null);
   const screen = useRef<HTMLButtonElement>(null);
 
